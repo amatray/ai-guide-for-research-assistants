@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Teaching AI Your Voice | An AI Guide for Economists</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"><link rel="stylesheet" href="css/style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>&#x1F4BB;</text></svg>">
+  <meta name="description" content="A step-by-step pack that teaches Claude to draft the way you write: your emails first, then your research papers, with the prompts to paste and the skills that keep the guides improving. By Adrien Matray.">
+  <meta name="author" content="Adrien Matray">
+  <link rel="canonical" href="https://adrienmatray-ai.com/teaching-your-voice.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="An AI Guide for Economists">
+  <meta property="og:title" content="Teaching AI Your Voice | An AI Guide for Economists">
+  <meta property="og:description" content="A step-by-step pack that teaches Claude to draft the way you write: your emails first, then your research papers, with the prompts to paste and the skills that keep the guides improving. By Adrien Matray.">
+  <meta property="og:url" content="https://adrienmatray-ai.com/teaching-your-voice.html">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta property="og:image" content="https://adrienmatray-ai.com/img/og-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:image" content="https://adrienmatray-ai.com/img/og-card.png">
+  <script type="application/ld+json">
+{"@context":"https://schema.org","@type":"TechArticle","headline":"Teaching AI Your Voice","description":"A step-by-step pack that teaches Claude to draft the way you write: your emails first, then your research papers, with the prompts to paste and the skills that keep the guides improving. By Adrien Matray.","inLanguage":"en","url":"https://adrienmatray-ai.com/teaching-your-voice.html","author":{"@type":"Person","@id":"https://adrienmatray-ai.com/#adrien-matray","name":"Adrien Matray"},"publisher":{"@type":"Person","@id":"https://adrienmatray-ai.com/#adrien-matray","name":"Adrien Matray"},"isPartOf":{"@type":"WebSite","@id":"https://adrienmatray-ai.com/#website","name":"An AI Guide for Economists"}}
+  </script>
+</head>
+<body>
+  <details class="mobile-nav">
+    <summary>AI Guide for Economists - Menu</summary>
+    <ul class="nav-links">
+      <li><a href="index.html">Philosophy</a></li>
+      <li><a href="getting-started.html">Getting Started</a></li>
+      <li><a href="core-workflow.html">Core Workflow</a></li>
+      <li><a href="making-it-yours.html">Making It Yours</a></li>
+      <li><a href="github-dropbox.html">GitHub &amp; Dropbox</a></li>
+      <li><a href="skills.html">Skills</a></li>
+      <li><a href="common-failures.html">Common Failures</a></li>
+      <li><a href="async-workflows.html">Async Workflows</a></li>
+      <li><a href="large-datasets.html">Large Datasets</a></li>
+      <li><a href="teaching-your-voice.html" class="nav-active">Teaching AI Your Voice</a></li>
+      <li><a href="idb-workshop.html">IDB Workshop</a></li>
+    </ul>
+  </details>
+
+  <div class="page-wrapper">
+    <nav class="site-nav">
+      <div class="nav-brand">
+        <span class="nav-title">AI Guide for Economists</span>
+        <span class="nav-subtitle">by Adrien Matray</span>
+      </div>
+      <ul class="nav-links">
+      <li><a href="index.html">Philosophy</a></li>
+      <li><a href="getting-started.html">Getting Started</a></li>
+      <li><a href="core-workflow.html">Core Workflow</a></li>
+      <li><a href="making-it-yours.html">Making It Yours</a></li>
+      <li><a href="github-dropbox.html">GitHub &amp; Dropbox</a></li>
+      <li><a href="skills.html">Skills</a></li>
+      <li><a href="common-failures.html">Common Failures</a></li>
+      <li><a href="async-workflows.html">Async Workflows</a></li>
+      <li><a href="large-datasets.html">Large Datasets</a></li>
+      <li><a href="teaching-your-voice.html" class="nav-active">Teaching AI Your Voice</a></li>
+      <li><a href="idb-workshop.html">IDB Workshop</a></li>
+      </ul>
+    </nav>
+
+    <main class="content">
+      <div class="kicker">Walkthrough &middot; Voice pack</div>
+      <h1>Teaching AI Your Voice</h1>
+      <p class="subtitle">Make Claude draft the way you write: your emails first, then your research papers.</p>
+
+      <aside class="callout callout-tip">
+        <span class="callout-label">Download</span>
+        <p><a href="downloads/voice_pack.zip">voice_pack.zip</a> holds the folder this page walks through: the guide templates, the two skills, and this walkthrough as <code>START_HERE.md</code>. <a href="slides/voice_guide.pdf">The slides (PDF)</a> are the talk that goes with it. Unzip the pack, open the folder in Visual Studio Code, and follow the steps below in order.</p>
+      </aside>
+
+      <p>This folder teaches Claude to draft the way you write: first your emails, then your research papers. You do every step yourself, in order, by pasting the prompts on this page.</p>
+      <p><strong>Before you start, you need:</strong></p>
+      <ul>
+      <li>Visual Studio Code, a free program from Microsoft, with the Claude Code extension installed in it. The extension is found by searching "Claude Code" in the Extensions panel of Visual Studio Code.</li>
+      <li>A Claude account that includes Claude Code. If you are not sure yours does, sign in from the extension: it tells you.</li>
+      <li>Emails you sent. Claude can pull them through an email connection, or you can save them from your mail program by hand. Both routes are in step 1.</li>
+      <li>For Part 2, three to five of your research papers.</li>
+      </ul>
+      <p>Check the rules of your institution on AI tools before you give Claude work emails. If they do not allow it, use emails from an account they do not cover, or go straight to Part 2.</p>
+      <table>
+      <thead>
+      <tr>
+      <th>Part</th>
+      <th>What you do</th>
+      <th>What you have at the end</th>
+      </tr>
+      </thead>
+      <tbody>
+      <tr>
+      <td>1. Your emails (steps 1 to 6)</td>
+      <td>Get about 100 emails you sent into the folder, through an email connection or by hand, and read them with Claude</td>
+      <td><code>CORE_VOICE.md</code> and <code>EMAIL_VOICE.md</code>, filled from your own emails</td>
+      </tr>
+      <tr>
+      <td>2. Your research papers (steps 7 to 10)</td>
+      <td>Give Claude three to five of your papers</td>
+      <td><code>PAPER_VOICE.md</code></td>
+      </tr>
+      <tr>
+      <td>3. Keeping it improving (steps 11 and 12)</td>
+      <td>Correct a draft and say one sentence</td>
+      <td>Guides that get closer to you with use</td>
+      </tr>
+      <tr>
+      <td>4. Other writing</td>
+      <td>The same method for referee reports, policy notes and slides</td>
+      <td>One more guide per kind of document</td>
+      </tr>
+      <tr>
+      <td>5. Every folder</td>
+      <td>One of two prompts, and an optional one for hooks</td>
+      <td>The guides are used whatever project you have open</td>
+      </tr>
+      </tbody>
+      </table>
+      <p>Part 1 is one sitting. Part 2 is a second one. Parts 3 and 4 take a few minutes each, when you need them. Part 5 is for everyone: until you do it, the guides work only while this folder is open. Do it once Part 1 works.</p>
+      <h2 id="part-1-your-emails">Part 1: your emails</h2>
+      <h3 id="step-1-open-the-folder-and-get-100-emails-you-sent-into-it">Step 1. Open the folder and get 100 emails you sent into it</h3>
+      <p><strong>Open the folder.</strong></p>
+      <ul>
+      <li>If you received a zip file, unzip it first. On Windows, right-click it and choose <strong>Extract All</strong>; a zipped folder that is only double-clicked looks open, but Claude cannot write in it.</li>
+      <li>Move the <code>voice_pack</code> folder to a place you will keep, for example your Documents folder.</li>
+      <li>Open Visual Studio Code. Click <strong>File</strong>, then <strong>Open Folder</strong>, and choose <code>voice_pack</code>. You stay in this folder for every step below.</li>
+      <li>Click the Claude Code icon at the top right to open the Claude panel. Every prompt below is pasted in that panel. Use Claude inside Visual Studio Code, not the Claude website: only the first can open the files on your laptop.</li>
+      </ul>
+      <p><strong>What correct looks like:</strong> the left side of the window lists <code>START_HERE.md</code>, <code>CORE_VOICE.md</code>, <code>EMAIL_VOICE.md</code>, <code>PAPER_VOICE.md</code> and <code>corpus</code>. If it lists only another folder called <code>voice_pack</code>, the unzipping nested it: open that inner folder instead.</p>
+      <p>There are two ways to get your emails into the folder. The first is to link Claude to your email, which is the next three prompts. The second needs no connection: make a folder called <code>raw</code> inside <code>corpus/emails</code> and save a block of sent messages from your mail program into it, as one file per message or as one text file holding all of them. If you do not know how to export from your mail program, ask Claude in the panel. Then skip to <strong>Clean them</strong> below.</p>
+      <p>Claude will ask for your permission several times in this step, because it saves files and runs a small script. Allow it.</p>
+      <p><strong>Link Claude to your email.</strong> Claude can read your mailbox once it is connected to it. Claude has connectors for the common mail services; setting one up takes a few clicks and a sign-in. If you have not done it, ask Claude in the panel: "How do I connect you to my email?"</p>
+      <p>To check that it works, paste:</p>
+      <div class="code-block"><div class="code-header">Paste in the Claude panel</div><pre><code>Can you read my email in this conversation? If yes, tell me the subject and the date of the last email I sent. If not, tell me exactly what I need to set up.</code></pre></div>
+      <p><strong>What correct looks like:</strong> Claude gives the subject of an email you recognise.</p>
+      <p><strong>Pull the emails.</strong> You want about 100, and you do not pick them one by one. Claude takes a block of 300 sent messages, removes what is not usable, and draws 100 at random. Two things to decide before you paste:</p>
+      <ul>
+      <li>If you have drafted emails with AI, take the block from before you started. Otherwise the pack learns Claude's voice, not yours. Put that date in the brackets below, or delete the brackets to take the most recent emails.</li>
+      <li>Do not ask for your best emails. A two-line reply to a co-author is as much your voice as a long message to your manager.</li>
+      </ul>
+      <p>Why 100: with 20 emails Claude cannot tell a habit from an accident.</p>
+      <div class="code-block"><div class="code-header">Paste in the Claude panel</div><pre><code>Using my email connection, take the 300 most recent emails I sent [before: date]. Save each one, unchanged, as its own text file in corpus/emails/raw, with the date, the &quot;To&quot; line, the subject line and the full body. Take them as they come: do not choose, skip or summarise any. Do not send, delete, move or mark anything in my mailbox. Tell me how many files you saved and the dates of the first and the last.</code></pre></div>
+      <p><strong>What correct looks like:</strong> about 300 files in <code>corpus/emails/raw</code>. If Claude stops before the end, reply: "Continue from where you stopped, and do not save any email twice."</p>
+      <p><strong>Clean them.</strong> This prompt handles both routes. Paste it in the Claude panel:</p>
+      <div class="code-block"><div class="code-header">Paste in the Claude panel</div><pre><code>The folder corpus/emails/raw holds emails I sent: either one file per message, or one large file with many messages. Leave that folder as it is. Make one plain text file per email in corpus/emails, named 001.txt, 002.txt and so on. If numbered files already exist, delete them and rebuild from everything in the raw folder. You may write and run a small script to split the export. In each file keep the date, the &quot;To&quot; line, the subject line and the text I wrote, word for word, including my own sign-off. Remove the earlier messages quoted below my text, the automatic signature block and legal disclaimers. Leave out messages with no text of mine: forwards with nothing added, meeting acceptances, automatic replies, exact duplicates. Keep short emails; a two-line reply counts. If more than 100 remain, keep at most 8 per recipient, then draw 100 at random; do not choose the ones you find best. Do not correct, shorten or reword anything I wrote. Do not touch README.md. When you are done, tell me: how many messages the raw folder held, how many you left out and for which reason, how many files you wrote, and the ten people I write to most with the number of emails each.</code></pre></div>
+      <p><strong>What correct looks like:</strong> about 100 numbered files in <code>corpus/emails</code>, each containing only words you typed, and a short count. Open three of them and check.</p>
+      <p><strong>What wrong looks like:</strong></p>
+      <ul>
+      <li>A file still contains the message you were replying to. Reply: "File 014 still contains quoted text. Fix it, and check the others for the same problem."</li>
+      <li>Claude says it cannot read the files you saved. Reply: "Tell me which file type these are and what you would need to read them."</li>
+      <li>Fewer than about 60 emails remain. Ask for an earlier block: "Save the 300 sent emails before those into corpus/emails/raw", then paste the cleaning prompt again.</li>
+      </ul>
+      <p>If a kind of email that matters to you is missing, for example a message to an editor or a request you turned down, do this last, once the 100 are settled. Paste: "Find up to ten sent emails of this kind: [the kind]. Clean them by the same rules and add them to corpus/emails with the next numbers. Do not rebuild or redraw the files already there." Once you are satisfied with the numbered files, you can delete <code>corpus/emails/raw</code>: it holds other people's text as well as yours.</p>
+      <h3 id="step-2-make-the-before-draft">Step 2. Make the "before" draft</h3>
+      <p>This gives you something to compare with in step 6. Start a new conversation first: click the speech bubble with a plus sign at the top right of the Claude panel. That way the draft is not written with your emails in view. You do not close Visual Studio Code. Then paste:</p>
+      <div class="code-block"><div class="code-header">Paste in the Claude panel</div><pre><code>Write an email. My co-author Daniel promised his draft of the data section three weeks ago and has not sent it. We need it by the 15th to make the conference deadline. Save the email as before.txt in this folder.</code></pre></div>
+      <p><strong>What correct looks like:</strong> a file <code>before.txt</code> appears on the left. Read it once. Do not fix it.</p>
+      <h3 id="step-3-tell-claude-who-you-write-to">Step 3. Tell Claude who you write to</h3>
+      <p>Claude cannot know from a name that someone is your co-author, your research assistant or your director, and the relationship is what explains why two of your emails sound different. You confirm it per person, not per email.</p>
+      <div class="code-block"><div class="code-header">Paste in the Claude panel</div><pre><code>Read every numbered file in corpus/emails. Fill the table in corpus/emails/README.md with one row per person or group I write to, most frequent first, and one last row for everyone who appears only once. For each row: the name, your best guess of my relationship to them (co-author, colleague, research assistant, more senior, editor or referee, outside), what I usually write to them about, and the number of emails. Mark every guess as &quot;guessed&quot;. Do not analyse my style yet. Show me the table and ask me to correct it. After I answer, write my corrections into the table and mark every row I corrected or accepted as &quot;confirmed&quot;.</code></pre></div>
+      <p>Correct it in plain words, and end by accepting the rest, for example: "Daniel is a co-author, not a colleague. Rows 3 and 7 are the same person. The rest is right."</p>
+      <p><strong>What correct looks like:</strong> one row per person or group, and every row now says "confirmed".</p>
+      <h3 id="step-4-ask-how-you-write-with-evidence">Step 4. Ask how you write, with evidence</h3>
+      <div class="code-block"><div class="code-header">Paste in the Claude panel</div><pre><code>Read the numbered email files in corpus/emails and the corrected recipient table in corpus/emails/README.md. If any recipient row is still marked &quot;guessed&quot;, ask me to confirm or correct it before analysing my style. Using those files, tell me how I write emails. Give at most ten observations. For each one, say in how many emails it shows, and quote three passages from different emails with the file names. Sort the observations into three groups: habits that hold for every recipient, habits that change with the recipient, and things that appear only a few times and may be accidents. Cover length, how I open, how I ask for something, how I close and how formal I am before any remark on individual words. Do not write any guide yet. Ask me which observations are right. When I have answered, save the observations I confirmed, with their quotes and my corrections, in corpus/emails/observations.md.</code></pre></div>
+      <p>Now check its reading. Some of what it found is a real habit and some is an accident of the sample. Tell it which is which: "3 is right", "5 is wrong, those were all to the same person in one bad week", "you missed that I never open with small talk".</p>
+      <p><strong>What correct looks like:</strong> every observation comes with a count and with quotes you recognise as yours, and after your answer a file <code>observations.md</code> appears in <code>corpus/emails</code>.</p>
+      <p><strong>What wrong looks like:</strong> adjectives with no quotes ("your tone is warm and professional"). Reply: "Quote the passages or drop the observation."</p>
+      <h3 id="step-5-build-the-two-guides">Step 5. Build the two guides</h3>
+      <p>Three things to know before you paste, because they decide what goes into a guide:</p>
+      <ul>
+      <li><strong>Claude knows your preferences only from files.</strong> At the start of a conversation it reads a small set of text files. <code>CORE_VOICE.md</code> and <code>EMAIL_VOICE.md</code> are two of them while this folder is open. A preference that is not written in a file Claude reads is not one you can count on. The guides are guidance, not a lock: a short guide with real examples is followed more reliably than a long list of rules.</li>
+      <li><strong>Show, do not describe.</strong> Adjectives make drafts worse. In a test with the same facts each time, "Write an email" gave 101 to 128 words over ten tries. "Write a professional and friendly email" gave 114 to 179 words over ten tries; all ten opened with "Hope things are going well", and seven told the reader he must have been busy (for example "I know you've had a lot on your plate"), which was not in the request. What works is two or three real passages for a kind of reader, with who the reader was and what the text was for.</li>
+      <li><strong>Give the reason.</strong> "My co-authors read on their phone, so the request is in the first line" lets Claude handle a case no rule listed.</li>
+      </ul>
+      <p>A list of words you never use comes last, stays short, and holds only words you have actually removed from a draft. Banning a word does little: Claude writes the nearest synonym and the sentence keeps the same shape.</p>
+      <div class="code-block"><div class="code-header">Paste in the Claude panel</div><pre><code>Read corpus/emails/observations.md, the confirmed recipient table in corpus/emails/README.md, and the existing CORE_VOICE.md and EMAIL_VOICE.md templates. Use only the confirmed observations to write the habits in the two guides. Use the recipient table for reader relationships and the numbered files in corpus/emails for verbatim examples; do not infer additional habits from them. Replace [your name] with my name in both guides, and ask me for the two lines about me. In EMAIL_VOICE.md: write one row of the Readers table for each kind of person in the confirmed recipient table. Use that table and the emails to propose the situations I write in most often, show me the proposals, and ask which to include before writing their cards. For each situation I confirm, write one card with a real email exactly as I sent it and only habits I confirmed. For each habit, write my reason, and ask me when you do not know it. In CORE_VOICE.md, put only confirmed habits that hold for every reader, with the passage that shows each one. Leave a blank wherever the confirmed material does not decide. Add at most six rows to its Constants table. Do not remove or rename any section of either file. Show me both files.</code></pre></div>
+      <p>Confirmed habits become rules; your table identifies readers, and your emails provide examples.</p>
+      <p>Claude will ask you for reasons: why you put the request first, why you sign off the way you do. Answer in a sentence.</p>
+      <p>Open both files and read them. They are yours: edit any line directly.</p>
+      <p><strong>What correct looks like:</strong> a new research assistant handed <code>EMAIL_VOICE.md</code> could write a reminder to one of your co-authors that you would recognise as yours.</p>
+      <h3 id="step-6-make-the-after-draft">Step 6. Make the "after" draft</h3>
+      <p>Start a new conversation, as in step 2. It starts without the previous chat, so the draft comes from the files.</p>
+      <p>First check that the guides are read:</p>
+      <div class="code-block"><div class="code-header">Paste in the Claude panel</div><pre><code>Without opening any file: is my core voice guide already loaded in this conversation? If yes, quote its first heading and one line from it.</code></pre></div>
+      <p><strong>What correct looks like:</strong> it quotes your guide. If it says nothing is loaded, check that the folder open in Visual Studio Code is <code>voice_pack</code> itself and not a folder above or inside it.</p>
+      <p>Then paste the same request as in step 2:</p>
+      <div class="code-block"><div class="code-header">Paste in the Claude panel</div><pre><code>Write an email. My co-author Daniel promised his draft of the data section three weeks ago and has not sent it. We need it by the 15th to make the conference deadline. Save the email as after.txt in this folder.</code></pre></div>
+      <p>Compare with <code>before.txt</code>. The empty guides already told Claude not to invent praise or earlier conversations, so <code>before.txt</code> may be clean on that count. What should differ is what came from your emails: the length, the first line, the way it asks, the sign-off. Then look for anything stated as fact that you did not tell it. A guide makes the draft sound like you; it does not check the facts.</p>
+      <p><strong>What correct looks like:</strong> close to the length of your own emails, opening and closing the way you do, with no invented praise or invented conversation.</p>
+      <h2 id="part-2-your-research-papers">Part 2: your research papers</h2>
+      <p>A paper guide does less than an email guide, and it helps to know that before you start. Asked to write a section from nothing, Claude produces mediocre text whatever the guide says. Where the guide earns its place is in revising a paragraph you drafted, or drafting one from your own notes and results, so that it comes back in the shape your papers have.</p>
+      <p>Your papers are co-authored, and Claude cannot tell who typed a sentence. It does not need to. The guide describes the papers you sign, and the question you answer about each habit is whether you want your next paper to read that way.</p>
+      <h3 id="step-7-put-three-to-five-papers-in-the-folder">Step 7. Put three to five papers in the folder</h3>
+      <p>Put the papers into <code>corpus/papers</code>, under any name.</p>
+      <ul>
+      <li>Use the LaTeX source (the <code>.tex</code> file) when you have it. Text taken from a PDF loses equations and breaks lines, but a PDF works too. Save a Word file as PDF first. If a paper is split over several <code>.tex</code> files, put all of them in one subfolder per paper.</li>
+      <li>Choose papers with different co-authors where you can. A habit that shows across different teams is more likely to be one you carry.</li>
+      <li>Choose versions whose prose you stand behind, and written before you drafted with AI.</li>
+      </ul>
+      <p>Start a new conversation and paste:</p>
+      <div class="code-block"><div class="code-header">Paste in the Claude panel</div><pre><code>The folder corpus/papers holds research papers I am an author of. Fill the table in corpus/papers/README.md, one row per paper: the file, the title, the authors as printed on the title page, the year, and which parts you could read (abstract, introduction, one results section, conclusion). Do not analyse anything yet. Tell me if a file cannot be read or if a part is missing.</code></pre></div>
+      <p><strong>What correct looks like:</strong> one row per paper, with the right authors, and no part marked as unreadable.</p>
+      <h3 id="step-8-ask-how-your-papers-are-written">Step 8. Ask how your papers are written</h3>
+      <div class="code-block"><div class="code-header">Paste in the Claude panel</div><pre><code>Read the paper inventory in corpus/papers/README.md. Use its file references and author lists to identify each paper and its co-author team. If it records an unreadable file or missing part, tell me and resolve that with me before proceeding. For each listed paper in corpus/papers, read the abstract, the introduction, the conclusion, one results section, and the titles and notes of the sections, tables and figures. Then tell me how these papers are written. Give at most twelve observations. For each one, quote two passages from different papers with the file name and the section, and say in how many of the papers it shows. Mark it &quot;across teams&quot; if it shows in papers that share no co-author other than me, and &quot;one team&quot; otherwise. Cover, in this order: how the introduction is built paragraph by paragraph (what the first paragraph does, where the question is stated, where the main result appears, where the contribution and the literature come); how a result is reported (the number, its unit, the comparison, the caveat); how the paper is placed in the literature; how the titles of sections, tables and figures are written; how long the sentences and paragraphs are. Leave remarks on individual words for last. Do not guess which author wrote a passage. Do not write a guide yet. Ask me, for each observation, whether I want my papers to read this way. For each &quot;one team&quot; observation I say yes to, also ask whether I want it in every paper or only with those co-authors. When I have answered, save the observations I said yes to, with their quotes, marks and my answers, in corpus/papers/observations.md.</code></pre></div>
+      <p>Answer observation by observation: "1 yes", "4 no, that was the editor's request", "6 yes, in every paper, and the reason is that referees read the introduction and the tables first".</p>
+      <p>If a writing habit appears only in papers with particular co-authors, it may be their preference rather than yours. AI asks whether you want to use it in all your papers or just when writing with those co-authors.</p>
+      <p><strong>What correct looks like:</strong> each observation quotes two papers and carries its mark. The first observations are about the order of an introduction and the shape of a results sentence, not about vocabulary.</p>
+      <p><strong>What wrong looks like:</strong> generalities true of any economics paper ("the introduction motivates the question"). Reply: "This is true of every paper. Tell me what is specific to these ones, or drop it."</p>
+      <h3 id="step-9-build-the-paper-guide">Step 9. Build the paper guide</h3>
+      <div class="code-block"><div class="code-header">Paste in the Claude panel</div><pre><code>Find the folder that holds my CORE_VOICE.md: it is this folder, or the one named in my personal CLAUDE.md. Read corpus/papers/observations.md and, in that folder, the existing PAPER_VOICE.md, CORE_VOICE.md and EMAIL_VOICE.md files. Fill PAPER_VOICE.md only from the confirmed observations in corpus/papers/observations.md, with their passages exactly as printed. Replace [your name] with my name. Put under &quot;Holds with some co-authors only&quot; only the habits I said to keep for those co-authors; every other habit I said yes to goes in its own section. Where you do not know my reason, ask me. Compare the confirmed habits with EMAIL_VOICE.md; if one also appears there, ask me whether to move it to CORE_VOICE.md, and wait for my answer before moving it. In the table &quot;Which guide goes with which document&quot; of CORE_VOICE.md, set the research paper row to PAPER_VOICE.md. Show me the file.</code></pre></div>
+      <p><strong>What correct looks like:</strong> <code>PAPER_VOICE.md</code> is filled, every habit has a passage from one of your papers, and the table in <code>CORE_VOICE.md</code> now names it.</p>
+      <p>The table in <code>CORE_VOICE.md</code> tells Claude which guide to read. Claude reads <code>PAPER_VOICE.md</code> only for papers, so your emails do not sound like academic papers.</p>
+      <h3 id="step-10-test-it-on-a-paragraph-you-need">Step 10. Test it on a paragraph you need</h3>
+      <p>Take a paper you are working on. Start a new conversation and paste, with your own notes in place of the brackets:</p>
+      <div class="code-block"><div class="code-header">Paste in the Claude panel</div><pre><code>Find the folder that holds my CORE_VOICE.md: it is this folder, or the one named in my personal CLAUDE.md. Read CORE_VOICE.md and PAPER_VOICE.md in that folder. Using those guides, draft the first paragraph of the introduction from the notes below. Use only the facts in my notes: no number, citation or claim that is not there. Mark with [?] anything you had to assume. Then tell me in two lines which parts of the guides you applied.
+
+      [paste your notes: the question, the setting, the main result with its number]</code></pre></div>
+      <p>Read the draft for facts first: is every number yours, is every citation one you gave? Then read it for shape.</p>
+      <p><strong>What correct looks like:</strong> the paragraph does what the first paragraph of your papers does, at about their length, and contains nothing you did not supply.</p>
+      <p>When you edit a draft written with co-authors, say so. The guide tells Claude that the draft's own notation, terms and spelling win over yours.</p>
+      <h2 id="part-3-keeping-it-improving">Part 3: keeping it improving</h2>
+      <p>The guides get good through corrections on real drafts, not through this first version. Two short skills do the bookkeeping, so that a correction costs you one sentence. A skill is a folder with one text file in it that tells Claude how to do one job; these two came with the pack and work whenever this folder is open.</p>
+      <h3 id="step-11-correct-a-draft-then-say-learn-from-my-edits">Step 11. Correct a draft, then say "learn from my edits"</h3>
+      <p>Ask Claude for a real email you need to send, or a real paragraph. Edit its draft until it is what you would send. Paste your final version in the Claude panel and, in the same message, add this line below it:</p>
+      <div class="code-block"><div class="code-header">Paste in the Claude panel</div><pre><code>Learn from my edits.</code></pre></div>
+      <p>Claude sorts each of your changes into one of three kinds and records them in <code>log_voice_adjustments.md</code>:</p>
+      <ul>
+      <li><strong>One-off.</strong> A date, a name, or a choice that belonged to that text. Nothing to change.</li>
+      <li><strong>Already covered.</strong> Your guide said it and the draft did not follow it. Nothing to add.</li>
+      <li><strong>Would come back.</strong> A choice about how you write. Claude shows the exact line it would add or replace in a guide and asks you yes or no.</li>
+      </ul>
+      <p>You do not have to explain your edits in advance. For a change that would come back, Claude needs your reason, because every line of your guide carries its "because". If you gave none, it offers its best guess and asks you to confirm or correct it. A guess you have not confirmed is recorded as a guess, never as your reason.</p>
+      <p>If you do say why, say it in terms of the reader. "Daniel is a co-author, I would not thank him three times" teaches Claude something. "Make it less formal" does not.</p>
+      <p><strong>What correct looks like:</strong> at the bottom of <code>log_voice_adjustments.md</code>, one new entry for each change that would come back, with its reason marked as yours or as Claude's guess, one entry for the rest, and no change in any guide.</p>
+      <p><strong>If nothing happens</strong> when you type the sentence, type <code>/voice-learn</code> instead. That calls the skill by its name.</p>
+      <h3 id="step-12-every-so-often-say-update-my-guide">Step 12. Every so often, say "update my guide"</h3>
+      <p>An entry in <code>log_voice_adjustments.md</code> is only a record. Claude does not read that file when drafting, so the next draft changes only when a line in a guide changes. That is this step.</p>
+      <p>When a few corrections are waiting, type:</p>
+      <div class="code-block"><div class="code-header">Paste in the Claude panel</div><pre><code>Update my guide.</code></pre></div>
+      <p>Claude takes the corrections you said yes to, keeps a copy of the guide as it was in a <code>history</code> folder, changes the guide, and shows you each line before and after. It asks you about the ones still waiting for your answer.</p>
+      <p><strong>What correct looks like:</strong> the lines shown before and after, a new file in <code>history</code>, and the entry in <code>log_voice_adjustments.md</code> marked with the guide it went into.</p>
+      <p><strong>If nothing happens</strong> when you type the sentence, type <code>/voice-update</code> instead.</p>
+      <p>Most corrections are one-offs and never reach this step. That is how the guides stay short enough to be followed.</p>
+      <h2 id="part-4-other-writing">Part 4: other writing</h2>
+      <p>The method is the one you used twice: a folder of samples, observations with quotes, your yes or no, a guide. The prompts below copy <code>GUIDE_TEMPLATE.md</code> under a new name and fill the row of the table in <code>CORE_VOICE.md</code>.</p>
+      <h3 id="referee-reports">Referee reports</h3>
+      <p>Start here. You write them alone, so they are the cleanest long sample of your own prose. Put five to eight reports in a new folder <code>corpus/referee</code>. A report discusses an unpublished manuscript, so check the journal's rules before giving one to Claude. Then paste:</p>
+      <div class="code-block"><div class="code-header">Paste in the Claude panel</div><pre><code>The folder corpus/referee holds referee reports I wrote. Tell me how I write them. Give at most ten observations, each with two quoted passages from different reports and the file names. Cover how I open, how I summarise the paper, how I order my comments, how I phrase a serious objection and a minor one, how I state what would change my mind, and how long the report is, before any remark on individual words. Ask me which observations are right. When I have answered, find the folder that holds my CORE_VOICE.md: it is this folder, or the one named in my personal CLAUDE.md. In that folder, copy GUIDE_TEMPLATE.md to REFEREE_VOICE.md, fill it from the observations I confirmed and from nothing else, and set the referee report row of the table in CORE_VOICE.md to REFEREE_VOICE.md. Show me the file.</code></pre></div>
+      <p>A referee guide shapes how a report is written. The assessment of the paper stays yours: give Claude your points and let it write them up.</p>
+      <h3 id="policy-notes-and-outreach-pieces">Policy notes and outreach pieces</h3>
+      <p>Put five to eight pieces in a new folder <code>corpus/policy</code>. Part of the register here belongs to the outlet, not to you, and the prompt asks Claude to keep the two apart.</p>
+      <div class="code-block"><div class="code-header">Paste in the Claude panel</div><pre><code>The folder corpus/policy holds policy notes and outreach pieces I wrote. Tell me how I write them. Give at most ten observations, each with two quoted passages from different pieces and the file names. Separate what looks like the outlet&#39;s format (length, headings, required elements) from what looks like my own habits, and ask me when you cannot tell. Cover how I open, where the main point comes, how I report a number for a general reader, how I close, and how long the piece is, before any remark on individual words. Ask me which observations are right. When I have answered, find the folder that holds my CORE_VOICE.md: it is this folder, or the one named in my personal CLAUDE.md. In that folder, copy GUIDE_TEMPLATE.md to POLICY_NOTE_VOICE.md, fill it from the observations I confirmed and from nothing else, and set the policy note row of the table in CORE_VOICE.md to POLICY_NOTE_VOICE.md. Show me the file.</code></pre></div>
+      <h3 id="slides">Slides</h3>
+      <p>The same procedure works for slides. Put five to eight decks in a new folder <code>corpus/slides</code>, as <code>.tex</code>, <code>.pptx</code> or PDF files. Then paste:</p>
+      <div class="code-block"><div class="code-header">Paste in the Claude panel</div><pre><code>The folder corpus/slides holds slide decks I wrote. Tell me how I write them. Give at most ten observations, each with two quoted passages from different decks and the file names. Cover how I write slide titles, how much text a slide carries, how I phrase a bullet, how I build an argument across slides, and how a deck opens and closes, before any remark on individual words. Ask me which observations are right. When I have answered, find the folder that holds my CORE_VOICE.md: it is this folder, or the one named in my personal CLAUDE.md. In that folder, copy GUIDE_TEMPLATE.md to SLIDES_VOICE.md, fill it from the observations I confirmed and from nothing else, and set the slides row of the table in CORE_VOICE.md to SLIDES_VOICE.md. Show me the file.</code></pre></div>
+      <h2 id="part-5-make-the-guides-work-in-every-folder">Part 5: make the guides work in every folder</h2>
+      <aside class="callout callout-warning"><span class="callout-label">Note</span><p><strong>Everyone does this part. The only choice is how: Prompt 1 or Prompt 2 below.</strong></p></aside>
+      <p>Until now the pack works when <code>voice_pack</code> is the folder open in Visual Studio Code. This part makes it work in any project, in two moves:</p>
+      <ul>
+      <li>Your guides move to a folder called <code>voice</code> inside the <code>.claude</code> folder of your home folder. That folder is the same whatever you have open, so there is one version of each guide and Claude always knows where it is.</li>
+      <li>Your personal <code>CLAUDE.md</code>, which sits in that same <code>.claude</code> folder and is read in every conversation, gets a short section that says which guide goes with which document.</li>
+      </ul>
+      <p>Your samples stay in <code>voice_pack</code>, and you keep opening that folder to add samples or build a new guide.</p>
+      <p>There are two prompts. Both move the guides and the two skills. They differ in how Claude gets to the guides afterwards. Use one of them, not both. With either, Claude asks for permission to write in the <code>.claude</code> folder, because that folder holds its own settings. Allow it. If Claude answers that it was blocked, reply: "Go ahead, I approve writing in the .claude folder."</p>
+      <table>
+      <thead>
+      <tr>
+      <th></th>
+      <th>Prompt 1: read when you write</th>
+      <th>Prompt 2: loaded in every conversation</th>
+      </tr>
+      </thead>
+      <tbody>
+      <tr>
+      <td>What your <code>CLAUDE.md</code> holds</td>
+      <td>A table: which guide to read for which document</td>
+      <td>The same table, plus two lines starting with <code>@</code></td>
+      </tr>
+      <tr>
+      <td>When Claude reads the guides</td>
+      <td>When you ask it to write something</td>
+      <td>At the start of every conversation</td>
+      </tr>
+      <tr>
+      <td>What it costs</td>
+      <td>Claude can skip the reading; you check with one question</td>
+      <td>The guides take room in every conversation, including those with no writing</td>
+      </tr>
+      </tbody>
+      </table>
+      <p><strong>Prompt 1: read when you write.</strong></p>
+      <div class="code-block"><div class="code-header">Paste in the Claude panel</div><pre><code>Make my voice guides the default whenever you draft or edit writing for me, whatever folder is open. Do the following, in this order.
+
+      1. Check three things before you change anything, and stop and tell me if one of them fails. The folder called voice inside the .claude folder of my home folder does not exist yet, or is empty. The skills folder inside that same .claude folder holds no skill called voice-learn or voice-update. Nothing in my personal CLAUDE.md, the one inside that .claude folder, disagrees with my guides. Then create the voice folder.
+
+      2. Copy into it, from this folder: CORE_VOICE.md, EMAIL_VOICE.md, PAPER_VOICE.md, log_voice_adjustments.md, GUIDE_TEMPLATE.md, any other file whose name ends in _VOICE.md, and the history folder if there is one. Leave the corpus folder, START_HERE.md and every other file here. Check that each copy is identical to its original, then delete those originals from this folder, so that only one version of each guide exists.
+
+      3. In the CLAUDE.md of this folder, remove the two lines starting with @, because the guides are no longer here. Leave the rest of that file.
+
+      4. Copy the two folders inside .claude/skills of this folder, unchanged, into the skills folder inside the .claude folder of my home folder, and create that skills folder if it does not exist. If a skill with the same name is already there, stop and tell me; do not overwrite it. Once the copies are checked, delete the two folders from .claude/skills of this folder.
+
+      5. Edit my personal CLAUDE.md, the one inside the .claude folder of my home folder, and create it if it is missing. Do not change or remove anything already in it. If something there disagrees with my guides, stop and show me both. At the end of the file, add exactly this section:
+
+      ## My writing voice
+
+      My voice guides are in ~/.claude/voice/. They say how I write. Before drafting or editing anything I will send or sign, open and read the guides in the row that matches, then tell me in one line which files you read.
+
+      | What I ask for | Guides to read first |
+      |---|---|
+      | Email or chat message | ~/.claude/voice/CORE_VOICE.md and ~/.claude/voice/EMAIL_VOICE.md |
+      | Any other document | ~/.claude/voice/CORE_VOICE.md, then the guide its table names for that document, in ~/.claude/voice/ |
+
+      New guides and corrections are saved in ~/.claude/voice/ and nowhere else.
+
+      When I say &quot;learn from my edits&quot;, use the voice-learn skill. When I say &quot;update my guide&quot;, use the voice-update skill.
+
+      6. When you are done, list the files now in that voice folder and the folders in that skills folder, and print the section you added.</code></pre></div>
+      <p><strong>What correct looks like:</strong> Claude lists your guides and <code>log_voice_adjustments.md</code> in a folder whose path ends in <code>.claude/voice</code>, lists <code>voice-learn</code> and <code>voice-update</code>, and prints a section with a table and no line starting with <code>@</code>. On the left of your window, the guides are gone and <code>corpus</code> is still there.</p>
+      <p>To check, open any other project folder, start a new conversation, and paste:</p>
+      <div class="code-block"><div class="code-header">Paste in the Claude panel</div><pre><code>Write a two-line email telling a colleague I will be ten minutes late to our meeting. Before the email, tell me which files you read.</code></pre></div>
+      <p><strong>What correct looks like:</strong> it names <code>CORE_VOICE.md</code> and <code>EMAIL_VOICE.md</code> before the email. If it names no file, tell Claude: "You did not read my voice guides. Read the section My writing voice in my personal CLAUDE.md and tell me why." If this happens again on later days, switch to Prompt 2: ask Claude "Add the two @ lines for my voice guides to the section My writing voice in my personal CLAUDE.md."</p>
+      <p><strong>Prompt 2: loaded in every conversation.</strong></p>
+      <div class="code-block"><div class="code-header">Paste in the Claude panel</div><pre><code>I want my voice guides kept in one place and loaded in every Claude conversation on this laptop, whatever folder is open. Do the following, in this order.
+
+      1. Check three things before you change anything, and stop and tell me if one of them fails. The folder called voice inside the .claude folder of my home folder does not exist yet, or is empty. The skills folder inside that same .claude folder holds no skill called voice-learn or voice-update. Nothing in my personal CLAUDE.md, the one inside that .claude folder, disagrees with my guides. Then create the voice folder.
+
+      2. Copy into it, from this folder: CORE_VOICE.md, EMAIL_VOICE.md, PAPER_VOICE.md, log_voice_adjustments.md, GUIDE_TEMPLATE.md, any other file whose name ends in _VOICE.md, and the history folder if there is one. Leave the corpus folder, START_HERE.md and every other file here. Check that each copy is identical to its original, then delete those originals from this folder, so that only one version of each guide exists.
+
+      3. In the CLAUDE.md of this folder, remove the two lines starting with @, because the guides are no longer here. Leave the rest of that file.
+
+      4. Copy the two folders inside .claude/skills of this folder, unchanged, into the skills folder inside the .claude folder of my home folder, and create that skills folder if it does not exist. If a skill with the same name is already there, stop and tell me; do not overwrite it. Once the copies are checked, delete the two folders from .claude/skills of this folder.
+
+      5. Edit my personal CLAUDE.md, the one inside the .claude folder of my home folder, and create it if it is missing. Do not change or remove anything already in it. If something there disagrees with my guides, stop and show me both. At the end of the file, add exactly this section:
+
+      ## My writing voice
+
+      My voice guides are in ~/.claude/voice/. They say how I write. Before drafting or editing anything I will send or sign, read the guides in the row that matches.
+
+      @~/.claude/voice/CORE_VOICE.md
+      @~/.claude/voice/EMAIL_VOICE.md
+
+      | What I ask for | Guides to read first |
+      |---|---|
+      | Email or chat message | CORE_VOICE.md and EMAIL_VOICE.md, both loaded by the two lines above |
+      | Any other document | CORE_VOICE.md, then the guide its table names for that document, in ~/.claude/voice/ |
+
+      New guides and corrections are saved in ~/.claude/voice/ and nowhere else.
+
+      When I say &quot;learn from my edits&quot;, use the voice-learn skill. When I say &quot;update my guide&quot;, use the voice-update skill.
+
+      6. When you are done, list the files now in that voice folder and the folders in that skills folder, and print the section you added.</code></pre></div>
+      <p><strong>What correct looks like:</strong> the same lists as for Prompt 1, and a section with two lines starting with <code>@</code>.</p>
+      <p>To check, open any other project folder, start a new conversation, and paste the question from step 6 ("Without opening any file: is my core voice guide already loaded..."). It should quote your guide.</p>
+      <p>With either prompt, your guides are from now on in that folder. To read or edit one, ask Claude "show me where my email guide is" and click the file name in its answer.</p>
+      <h3 id="optional-make-the-capture-automatic-with-hooks">Optional: make the capture automatic with hooks</h3>
+      <aside class="callout callout-warning"><span class="callout-label">Note</span><p><strong>Do this ONLY if you want corrections saved without having to ask. This is NOT mandatory.</strong></p></aside>
+      <p>Step 11 works when you remember to say "learn from my edits". A hook removes that step. A hook is a small program that Claude Code runs by itself at fixed moments, for example each time you send a message. Claude does not decide whether to run it, so it cannot forget.</p>
+      <p>The prompt below asks Claude to build three hooks and install them:</p>
+      <ul>
+      <li><strong>Capture.</strong> When your message reacts to a draft Claude wrote, the hook saves an entry in <code>log_voice_adjustments.md</code> before Claude answers.</li>
+      <li><strong>Guard.</strong> Claude cannot change a guide unless your message says "update my guide". A correction reaches a guide only through step 12.</li>
+      <li><strong>Reminder.</strong> When a conversation starts, the hook counts the corrections still waiting.</li>
+      </ul>
+      <p>Start a new conversation and paste:</p>
+      <div class="code-block"><div class="code-header">Paste in the Claude panel</div><pre><code>I want hooks in Claude Code that save my writing corrections by themselves and protect my voice guides. Read the Claude Code documentation on hooks first (https://code.claude.com/docs/en/hooks), then do the following, in this order.
+
+      1. Find my voice folder: the folder that holds CORE_VOICE.md and log_voice_adjustments.md. Look in the section &quot;My writing voice&quot; of my personal CLAUDE.md, the one inside the .claude folder of my home folder. If you cannot find it, ask me where it is and stop.
+
+      2. Check what can run a script on this laptop: Python or Node. Use one that is installed. If neither is, or if hooks are switched off by the settings of my organisation, stop and tell me. Install nothing.
+
+      3. Write one script, in a folder called hooks inside the .claude folder of my home folder. It does three things.
+
+      a. Capture. Each time I send a message, the script reads it. If the message reacts to a piece of writing from earlier in the same conversation (for example &quot;too formal&quot;, &quot;I would not say this&quot;, &quot;rewrite&quot;, &quot;shorter&quot;, &quot;this sounds like AI&quot;, or a corrected version pasted back), the script itself adds an entry at the bottom of log_voice_adjustments.md, in the format that file already uses: the date, my message word for word as the reason, and the status &quot;captured, not sorted&quot;. It then tells you to complete that entry with the voice-learn skill once you have answered me: the text I rejected, the text I approved, and the kind of change. It never writes a text I did not write, and it ignores messages that are not from me, such as task notifications.
+
+      b. Guard. Before you edit or write any file in my voice folder whose name ends in _VOICE.md, the script checks my last message. It lets the edit through only if one of my messages in the current conversation contains &quot;update my guide&quot; or &quot;/voice-update&quot;. Otherwise it refuses and tells you to record the correction and wait for me. It blocks nothing else, and it does not prevent me from editing a guide by hand.
+
+      c. Reminder. When a conversation starts, the script counts the entries in log_voice_adjustments.md that are captured and not sorted, or agreed and not yet in a guide, and gives you the number. If it is above zero, tell me in one line in your first answer.
+
+      4. If the script fails for any reason, it must let my message and your action go through. A broken hook must never block my work.
+
+      5. Register the script in the settings.json file inside the .claude folder of my home folder. First save a copy of that file next to it. Add the hooks without changing or removing anything already there.
+
+      6. Test the three behaviours by running the script yourself with made-up inputs: a message that reacts to a draft, a message that does not, a guide edit with and without &quot;update my guide&quot;, and a conversation start. Remove the test entries from log_voice_adjustments.md afterwards. Show me the result of each test.
+
+      7. Tell me the path of the script, print what you added to settings.json, and give me the one sentence to send you if I ever want all of this removed.</code></pre></div>
+      <p>Claude will ask for permission several times, because it writes in the <code>.claude</code> folder and runs the script to test it. Allow it.</p>
+      <p><strong>What correct looks like:</strong> five test results, each with the outcome you expect (saved, not saved, refused, allowed, a count), the path of one script, and the lines added to <code>settings.json</code>.</p>
+      <p>Now check it for real. Close Visual Studio Code completely and open it again, because hooks are read at start. Ask Claude for a short email, then reply "this is too formal, rewrite it".</p>
+      <p><strong>What correct looks like:</strong> a new entry at the bottom of <code>log_voice_adjustments.md</code> with your sentence in it, and Claude completes it after rewriting. Then type "Add a line to my email guide saying I never open with a greeting": Claude answers that it cannot change the guide and that you have to say "update my guide".</p>
+      <p>The capture works from a list of words, so it misses some corrections and catches some messages that are not corrections. "Learn from my edits" still works for the first case. For the second, tell Claude "that entry is not a correction, remove it".</p>
+      <p>Once the Guard is installed, it also stops Claude from filling a new guide. When you build one later (Part 2 or Part 4), add the sentence "Update my guide." at the top of the prompt.</p>
+      <h2 id="if-you-get-stuck">If you get stuck</h2>
+      <p>The walkthrough is in the folder and Claude can read it. Paste:</p>
+      <div class="code-block"><div class="code-header">Paste in the Claude panel</div><pre><code>I am at step [number] of START_HERE.md. Here is what I did and what happened: [describe, or paste the message]. Read that step, tell me what went wrong, and tell me exactly what to do next. Do not skip ahead.</code></pre></div>
+      <p>If you come back after a break and do not remember where you stopped:</p>
+      <div class="code-block"><div class="code-header">Paste in the Claude panel</div><pre><code>Read START_HERE.md and look at the files in this folder. Tell me which steps are done, which is next, and what makes you think so.</code></pre></div>
+      <h2 id="keeping-the-pack-healthy">Keeping the pack healthy</h2>
+      <ul>
+      <li>Keep <code>CORE_VOICE.md</code> short. If it grows past a page, something in it belongs in one of the other guides.</li>
+      <li>Prefer replacing a line to adding one.</li>
+      <li>If a draft misses, ask three questions before adding a rule. Was the guide read (the check in step 6)? Did the guide already say it? If Claude followed the guide and the draft got worse, is the line itself wrong? Only the last one calls for changing a line.</li>
+      <li>Revisit a guide when your preferences change, or when a draft embarrasses you. There is no schedule.</li>
+      </ul>
+      <p>Written by Adrien Matray. Version of 2 December 2026. If a step does not work as described, or you have a question, write to <a href="mailto:adrien.matray@gmail.com">adrien.matray@gmail.com</a>.</p>
+
+      <nav class="page-nav">
+        <a href="large-datasets.html" class="prev">&larr; Large Datasets</a>
+        <a href="idb-workshop.html" class="next">IDB Workshop &rarr;</a>
+      </nav>
+
+      <footer class="footer-meta">
+        <span>AI Guide for Economists &middot; Teaching AI Your Voice</span>
+        <span>Adrien Matray &middot; Last verified December 2026</span>
+      </footer>
+    </main>
+  </div>
+</body>
+</html>
