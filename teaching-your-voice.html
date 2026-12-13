@@ -75,8 +75,8 @@
       <p>This folder teaches Claude to draft the way you write: first your emails, then your research papers. You do every step yourself, in order, by pasting the prompts on this page.</p>
       <p><strong>Before you start, you need:</strong></p>
       <ul>
-      <li>Visual Studio Code, a free program from Microsoft, with the Claude Code extension installed in it. The extension is found by searching "Claude Code" in the Extensions panel of Visual Studio Code.</li>
-      <li>A Claude account that includes Claude Code. If you are not sure yours does, sign in from the extension: it tells you.</li>
+      <li>Claude Code, the version of Claude that can open the folders and files on your laptop. It comes in three forms and any of them works for this pack: inside the Claude desktop app, as an extension in Visual Studio Code, or in a terminal.</li>
+      <li>A Claude account that includes Claude Code. If you are not sure yours does, sign in: it tells you.</li>
       <li>Emails you sent. Claude can pull them through an email connection, or you can save them from your mail program by hand. Both routes are in step 1.</li>
       <li>For Part 2, three to five of your research papers.</li>
       </ul>
@@ -124,13 +124,13 @@
       <ul>
       <li>If you received a zip file, unzip it first. On Windows, right-click it and choose <strong>Extract All</strong>; a zipped folder that is only double-clicked looks open, but Claude cannot write in it.</li>
       <li>Move the <code>voice_pack</code> folder to a place you will keep, for example your Documents folder.</li>
-      <li>Open Visual Studio Code. Click <strong>File</strong>, then <strong>Open Folder</strong>, and choose <code>voice_pack</code>. You stay in this folder for every step below.</li>
-      <li>Click the Claude Code icon at the top right to open the Claude panel. Every prompt below is pasted in that panel. Use Claude inside Visual Studio Code, not the Claude website: only the first can open the files on your laptop.</li>
+      <li>Open Claude Code on the <code>voice_pack</code> folder. In the Claude desktop app, choose the folder when you start a Claude Code session. In Visual Studio Code, click <strong>File</strong>, then <strong>Open Folder</strong>, and choose it. In a terminal, go into the folder and type <code>claude</code>. You stay in this folder for every step below.</li>
+      <li>Every prompt below is pasted into Claude Code. Use Claude Code, not the Claude website or an ordinary chat: only Claude Code can open the files on your laptop.</li>
       </ul>
-      <p><strong>What correct looks like:</strong> the left side of the window lists <code>START_HERE.md</code>, <code>CORE_VOICE.md</code>, <code>EMAIL_VOICE.md</code>, <code>PAPER_VOICE.md</code> and <code>corpus</code>. If it lists only another folder called <code>voice_pack</code>, the unzipping nested it: open that inner folder instead.</p>
-      <p>There are two ways to get your emails into the folder. The first is to link Claude to your email, which is the next three prompts. The second needs no connection: make a folder called <code>raw</code> inside <code>corpus/emails</code> and save a block of sent messages from your mail program into it, as one file per message or as one text file holding all of them. If you do not know how to export from your mail program, ask Claude in the panel. Then skip to <strong>Clean them</strong> below.</p>
+      <p><strong>What correct looks like:</strong> ask Claude "List the files in this folder." It names <code>START_HERE.md</code>, <code>CORE_VOICE.md</code>, <code>EMAIL_VOICE.md</code>, <code>PAPER_VOICE.md</code> and <code>corpus</code>. If it names only another folder called <code>voice_pack</code>, the unzipping nested it: open that inner folder instead.</p>
+      <p>There are two ways to get your emails into the folder. The first is to link Claude to your email, which is the next three prompts. The second needs no connection: make a folder called <code>raw</code> inside <code>corpus/emails</code> and save a block of sent messages from your mail program into it, as one file per message or as one text file holding all of them. If you do not know how to export from your mail program, ask Claude. Then skip to <strong>Clean them</strong> below.</p>
       <p>Claude will ask for your permission several times in this step, because it saves files and runs a small script. Allow it.</p>
-      <p><strong>Link Claude to your email.</strong> Claude can read your mailbox once it is connected to it. Claude has connectors for the common mail services; setting one up takes a few clicks and a sign-in. If you have not done it, ask Claude in the panel: "How do I connect you to my email?"</p>
+      <p><strong>Link Claude to your email.</strong> Claude can read your mailbox once it is connected to it. Claude has connectors for the common mail services; setting one up takes a few clicks and a sign-in. If you have not done it, ask Claude: "How do I connect you to my email?"</p>
       <p>To check that it works, paste:</p>
       <div class="code-block"><div class="code-header">Paste in the Claude panel</div><pre><code>Can you read my email in this conversation? If yes, tell me the subject and the date of the last email I sent. If not, tell me exactly what I need to set up.</code></pre></div>
       <p><strong>What correct looks like:</strong> Claude gives the subject of an email you recognise.</p>
@@ -142,7 +142,7 @@
       <p>Why 100: with 20 emails Claude cannot tell a habit from an accident.</p>
       <div class="code-block"><div class="code-header">Paste in the Claude panel</div><pre><code>Using my email connection, take the 300 most recent emails I sent [before: date]. Save each one, unchanged, as its own text file in corpus/emails/raw, with the date, the &quot;To&quot; line, the subject line and the full body. Take them as they come: do not choose, skip or summarise any. Do not send, delete, move or mark anything in my mailbox. Tell me how many files you saved and the dates of the first and the last.</code></pre></div>
       <p><strong>What correct looks like:</strong> about 300 files in <code>corpus/emails/raw</code>. If Claude stops before the end, reply: "Continue from where you stopped, and do not save any email twice."</p>
-      <p><strong>Clean them.</strong> This prompt handles both routes. Paste it in the Claude panel:</p>
+      <p><strong>Clean them.</strong> This prompt handles both routes. Paste it into Claude Code:</p>
       <div class="code-block"><div class="code-header">Paste in the Claude panel</div><pre><code>The folder corpus/emails/raw holds emails I sent: either one file per message, or one large file with many messages. Leave that folder as it is. Make one plain text file per email in corpus/emails, named 001.txt, 002.txt and so on. If numbered files already exist, delete them and rebuild from everything in the raw folder. You may write and run a small script to split the export. In each file keep the date, the &quot;To&quot; line, the subject line and the text I wrote, word for word, including my own sign-off. Remove the earlier messages quoted below my text, the automatic signature block and legal disclaimers. Leave out messages with no text of mine: forwards with nothing added, meeting acceptances, automatic replies, exact duplicates. Keep short emails; a two-line reply counts. If more than 100 remain, keep at most 8 per recipient, then draw 100 at random; do not choose the ones you find best. Do not correct, shorten or reword anything I wrote. Do not touch README.md. When you are done, tell me: how many messages the raw folder held, how many you left out and for which reason, how many files you wrote, and the ten people I write to most with the number of emails each.</code></pre></div>
       <p><strong>What correct looks like:</strong> about 100 numbered files in <code>corpus/emails</code>, each containing only words you typed, and a short count. Open three of them and check.</p>
       <p><strong>What wrong looks like:</strong></p>
@@ -153,9 +153,9 @@
       </ul>
       <p>If a kind of email that matters to you is missing, for example a message to an editor or a request you turned down, do this last, once the 100 are settled. Paste: "Find up to ten sent emails of this kind: [the kind]. Clean them by the same rules and add them to corpus/emails with the next numbers. Do not rebuild or redraw the files already there." Once you are satisfied with the numbered files, you can delete <code>corpus/emails/raw</code>: it holds other people's text as well as yours.</p>
       <h3 id="step-2-make-the-before-draft">Step 2. Make the "before" draft</h3>
-      <p>This gives you something to compare with in step 6. Start a new conversation first: click the speech bubble with a plus sign at the top right of the Claude panel. That way the draft is not written with your emails in view. You do not close Visual Studio Code. Then paste:</p>
+      <p>This gives you something to compare with in step 6. Start a new conversation first: a new chat in the desktop app or the editor panel, or <code>/clear</code> in a terminal. That way the draft is not written with your emails in view. You stay in the same folder. Then paste:</p>
       <div class="code-block"><div class="code-header">Paste in the Claude panel</div><pre><code>Write an email. My co-author Daniel promised his draft of the data section three weeks ago and has not sent it. We need it by the 15th to make the conference deadline. Save the email as before.txt in this folder.</code></pre></div>
-      <p><strong>What correct looks like:</strong> a file <code>before.txt</code> appears on the left. Read it once. Do not fix it.</p>
+      <p><strong>What correct looks like:</strong> a file <code>before.txt</code> appears in the folder. Read it once. Do not fix it.</p>
       <h3 id="step-3-tell-claude-who-you-write-to">Step 3. Tell Claude who you write to</h3>
       <p>Claude cannot know from a name that someone is your co-author, your research assistant or your director, and the relationship is what explains why two of your emails sound different. You confirm it per person, not per email.</p>
       <div class="code-block"><div class="code-header">Paste in the Claude panel</div><pre><code>Read every numbered file in corpus/emails. Fill the table in corpus/emails/README.md with one row per person or group I write to, most frequent first, and one last row for everyone who appears only once. For each row: the name, your best guess of my relationship to them (co-author, colleague, research assistant, more senior, editor or referee, outside), what I usually write to them about, and the number of emails. Mark every guess as &quot;guessed&quot;. Do not analyse my style yet. Show me the table and ask me to correct it. After I answer, write my corrections into the table and mark every row I corrected or accepted as &quot;confirmed&quot;.</code></pre></div>
@@ -183,7 +183,7 @@
       <p>Start a new conversation, as in step 2. It starts without the previous chat, so the draft comes from the files.</p>
       <p>First check that the guides are read:</p>
       <div class="code-block"><div class="code-header">Paste in the Claude panel</div><pre><code>Without opening any file: is my core voice guide already loaded in this conversation? If yes, quote its first heading and one line from it.</code></pre></div>
-      <p><strong>What correct looks like:</strong> it quotes your guide. If it says nothing is loaded, check that the folder open in Visual Studio Code is <code>voice_pack</code> itself and not a folder above or inside it.</p>
+      <p><strong>What correct looks like:</strong> it quotes your guide. If it says nothing is loaded, check that the folder Claude Code is working in is <code>voice_pack</code> itself and not a folder above or inside it.</p>
       <p>Then paste the same request as in step 2:</p>
       <div class="code-block"><div class="code-header">Paste in the Claude panel</div><pre><code>Write an email. My co-author Daniel promised his draft of the data section three weeks ago and has not sent it. We need it by the 15th to make the conference deadline. Save the email as after.txt in this folder.</code></pre></div>
       <p>Compare with <code>before.txt</code>. The empty guides already told Claude not to invent praise or earlier conversations, so <code>before.txt</code> may be clean on that count. What should differ is what came from your emails: the length, the first line, the way it asks, the sign-off. Then look for anything stated as fact that you did not tell it. A guide makes the draft sound like you; it does not check the facts.</p>
@@ -222,7 +222,7 @@
       <h2 id="part-3-keeping-it-improving">Part 3: keeping it improving</h2>
       <p>The guides get good through corrections on real drafts, not through this first version. Two short skills do the bookkeeping, so that a correction costs you one sentence. A skill is a folder with one text file in it that tells Claude how to do one job; these two came with the pack and work whenever this folder is open.</p>
       <h3 id="step-11-correct-a-draft-then-say-learn-from-my-edits">Step 11. Correct a draft, then say "learn from my edits"</h3>
-      <p>Ask Claude for a real email you need to send, or a real paragraph. Edit its draft until it is what you would send. Paste your final version in the Claude panel and, in the same message, add this line below it:</p>
+      <p>Ask Claude for a real email you need to send, or a real paragraph. Edit its draft until it is what you would send. Paste your final version into Claude Code and, in the same message, add this line below it:</p>
       <div class="code-block"><div class="code-header">Paste in the Claude panel</div><pre><code>Learn from my edits.</code></pre></div>
       <p>Claude sorts each of your changes into one of three kinds and records them in <code>log_voice_adjustments.md</code>:</p>
       <ul>
@@ -256,7 +256,7 @@
       <div class="code-block"><div class="code-header">Paste in the Claude panel</div><pre><code>The folder corpus/slides holds slide decks I wrote. Tell me how I write them. Give at most ten observations, each with two quoted passages from different decks and the file names. Cover how I write slide titles, how much text a slide carries, how I phrase a bullet, how I build an argument across slides, and how a deck opens and closes, before any remark on individual words. Ask me which observations are right. When I have answered, find the folder that holds my CORE_VOICE.md: it is this folder, or the one named in my personal CLAUDE.md. In that folder, copy GUIDE_TEMPLATE.md to SLIDES_VOICE.md, fill it from the observations I confirmed and from nothing else, and set the slides row of the table in CORE_VOICE.md to SLIDES_VOICE.md. Show me the file.</code></pre></div>
       <h2 id="part-5-make-the-guides-work-in-every-folder">Part 5: make the guides work in every folder</h2>
       <aside class="callout callout-warning"><span class="callout-label">Note</span><p><strong>Everyone does this part. The only choice is how: Prompt 1 or Prompt 2 below.</strong></p></aside>
-      <p>Until now the pack works when <code>voice_pack</code> is the folder open in Visual Studio Code. This part makes it work in any project, in two moves:</p>
+      <p>Until now the pack works when <code>voice_pack</code> is the folder Claude Code is working in. This part makes it work in any project, in two moves:</p>
       <ul>
       <li>Your guides move to a folder called <code>voice</code> inside the <code>.claude</code> folder of your home folder. That folder is the same whatever you have open, so there is one version of each guide and Claude always knows where it is.</li>
       <li>Your personal <code>CLAUDE.md</code>, which sits in that same <code>.claude</code> folder and is read in every conversation, gets a short section that says which guide goes with which document.</li>
@@ -316,7 +316,7 @@
       When I say &quot;learn from my edits&quot;, use the voice-learn skill. When I say &quot;update my guide&quot;, use the voice-update skill.
 
       6. When you are done, list the files now in that voice folder and the folders in that skills folder, and print the section you added.</code></pre></div>
-      <p><strong>What correct looks like:</strong> Claude lists your guides and <code>log_voice_adjustments.md</code> in a folder whose path ends in <code>.claude/voice</code>, lists <code>voice-learn</code> and <code>voice-update</code>, and prints a section with a table and no line starting with <code>@</code>. On the left of your window, the guides are gone and <code>corpus</code> is still there.</p>
+      <p><strong>What correct looks like:</strong> Claude lists your guides and <code>log_voice_adjustments.md</code> in a folder whose path ends in <code>.claude/voice</code>, lists <code>voice-learn</code> and <code>voice-update</code>, and prints a section with a table and no line starting with <code>@</code>. In the folder, the guides are gone and <code>corpus</code> is still there.</p>
       <p>To check, open any other project folder, start a new conversation, and paste:</p>
       <div class="code-block"><div class="code-header">Paste in the Claude panel</div><pre><code>Write a two-line email telling a colleague I will be ten minutes late to our meeting. Before the email, tell me which files you read.</code></pre></div>
       <p><strong>What correct looks like:</strong> it names <code>CORE_VOICE.md</code> and <code>EMAIL_VOICE.md</code> before the email. If it names no file, tell Claude: "You did not read my voice guides. Read the section My writing voice in my personal CLAUDE.md and tell me why." If this happens again on later days, switch to Prompt 2: ask Claude "Add the two @ lines for my voice guides to the section My writing voice in my personal CLAUDE.md."</p>
@@ -386,7 +386,7 @@
       7. Tell me the path of the script, print what you added to settings.json, and give me the one sentence to send you if I ever want all of this removed.</code></pre></div>
       <p>Claude will ask for permission several times, because it writes in the <code>.claude</code> folder and runs the script to test it. Allow it.</p>
       <p><strong>What correct looks like:</strong> five test results, each with the outcome you expect (saved, not saved, refused, allowed, a count), the path of one script, and the lines added to <code>settings.json</code>.</p>
-      <p>Now check it for real. Close Visual Studio Code completely and open it again, because hooks are read at start. Ask Claude for a short email, then reply "this is too formal, rewrite it".</p>
+      <p>Now check it for real. Quit Claude Code completely (close the app or the editor, or end the terminal session) and start it again, because hooks are read at start. Ask Claude for a short email, then reply "this is too formal, rewrite it".</p>
       <p><strong>What correct looks like:</strong> a new entry at the bottom of <code>log_voice_adjustments.md</code> with your sentence in it, and Claude completes it after rewriting. Then type "Add a line to my email guide saying I never open with a greeting": Claude answers that it cannot change the guide and that you have to say "update my guide".</p>
       <p>The capture works from a list of words, so it misses some corrections and catches some messages that are not corrections. "Learn from my edits" still works for the first case. For the second, tell Claude "that entry is not a correction, remove it".</p>
       <p>Once the Guard is installed, it also stops Claude from filling a new guide. When you build one later (Part 2 or Part 4), add the sentence "Update my guide." at the top of the prompt.</p>
@@ -402,7 +402,7 @@
       <li>If a draft misses, ask three questions before adding a rule. Was the guide read (the check in step 6)? Did the guide already say it? If Claude followed the guide and the draft got worse, is the line itself wrong? Only the last one calls for changing a line.</li>
       <li>Revisit a guide when your preferences change, or when a draft embarrasses you. There is no schedule.</li>
       </ul>
-      <p>Written by Adrien Matray. Version of 2 December 2026. If a step does not work as described, or you have a question, write to <a href="mailto:adrien.matray@gmail.com">adrien.matray@gmail.com</a>.</p>
+      <p>Written by Adrien Matray. Version of 13 December 2026. If a step does not work as described, or you have a question, write to <a href="mailto:adrien.matray@gmail.com">adrien.matray@gmail.com</a>.</p>
 
       <nav class="page-nav">
         <a href="large-datasets.html" class="prev">&larr; Large Datasets</a>
